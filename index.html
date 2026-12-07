@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beyaztaş Mekanik | Teklif & Keşif Ön Talebi</title>
+  <title>Beyaztaş Mekanik | Teklif &amp; Keşif Ön Başvuru</title>
   <style>
     :root {
       --bg-deep: #0b241c;
@@ -32,7 +32,7 @@
       color: var(--cream);
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(217, 185, 130, 0.12), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(217, 185, 130, 0.14), transparent 55%),
         linear-gradient(to right, rgba(232, 221, 200, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(232, 221, 200, 0.04) 1px, transparent 1px);
       background-size: 100% 100%, 28px 28px, 28px 28px;
@@ -54,8 +54,8 @@
       align-items: center;
       text-align: center;
       padding-bottom: 18px;
-      margin-bottom: 18px;
       border-bottom: 1px solid var(--card-border);
+      margin-bottom: 20px;
     }
 
     .badge {
@@ -66,7 +66,7 @@
       text-transform: uppercase;
       color: var(--accent);
       background: rgba(217, 185, 130, 0.12);
-      border: 1px solid rgba(217, 185, 130, 0.28);
+      border: 1px solid rgba(217, 185, 130, 0.35);
       padding: 5px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
@@ -76,24 +76,171 @@
       margin: 0 0 6px;
       font-size: 21px;
       font-weight: 700;
-      letter-spacing: 0.2px;
       color: var(--cream);
     }
 
-    p.sub {
+    .subtitle {
       margin: 0;
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      line-height: 1.45;
       color: var(--cream-soft);
     }
 
-    .group {
+    .field {
       margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.2px;
-      margin-bottom:
+      margin-bottom: 6px;
+      color: var(--cream);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--cream);
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .file-note {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--cream-soft);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--btn-text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="brand-header">
+      <span class="badge">Beyaztaş Mekanik</span>
+      <h1>Teklif &amp; Keşif Ön Başvuru</h1>
+      <p class="subtitle">Hastane, AVM ve endüstriyel mekanik taahhüt projeleriniz için hızlı taşeron değerlendirmesi.</p>
+    </header>
+
+    <form id="teklifForm">
+      <div class="field">
+        <label for="firma">Firma / Yetkili Kişi *</label>
+        <input id="firma" name="firma" type="text" required placeholder="Örn: Yılmaz İnşaat - Ahmet Yılmaz" />
+      </div>
+
+      <div class="field">
+        <label for="telefon">Telefon Numarası *</label>
+        <input id="telefon" name="telefon" type="tel" required placeholder="05xx xxx xx xx" />
+      </div>
+
+      <div class="field">
+        <label for="konum">İl / İlçe *</label>
+        <input id="konum" name="konum" type="text" required placeholder="Örn: Elazığ / Merkez" />
+      </div>
+
+      <div class="field">
+        <label for="kapsam">İş Kapsamı *</label>
+        <select id="kapsam" name="kapsam" required>
+          <option value="">Seçiniz...</option>
+          <option value="Yangın Sprinkler Hattı">Yangın Sprinkler Hattı</option>
+          <option value="Endüstriyel Doğalgaz">Endüstriyel Doğalgaz</option>
+          <option value="Kazan Dairesi / Isıtma-Soğutma">Kazan Dairesi / Isıtma-Soğutma</option>
+          <option value="Komple Mekanik Tesisat">Komple Mekanik Tesisat</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="tarih">Tahmini Başlangıç Tarihi</label>
+        <input id="tarih" name="tarih" type="date" />
+      </div>
+
+      <div class="field">
+        <label for="butce">Bütçe / Metraj Hacmi</label>
+        <input id="butce" name="butce" type="text" placeholder="Örn: 12.000 m² veya tahmini bütçe" />
+      </div>
+
+      <div class="field">
+        <label for="pdfDosya">Proje / Metraj PDF Dosyası</label>
+        <input id="pdfDosya" name="pdfDosya" type="file" accept=".pdf,application/pdf" />
+        <span class="file-note" id="pdfBilgi">Dosya seçerseniz adı WhatsApp mesajına eklenir; PDF'i açılan WhatsApp sohbetinden ayrıca gönderebilirsiniz.</span>
+      </div>
+
+      <div class="field">
+        <label for="notlar">Proje Notları</label>
+        <textarea id="notlar" name="notlar" rows="3" placeholder="Şartname, saha durumu veya keşif detayları..."></textarea>
+      </div>
+
+      <button type="submit">WhatsApp Üzerinden Teklif İste</button>
+    </form>
+  </main>
+
+  <script>
+    const WHATSAPP_NO = "905346725114";
+    const form = document.getElementById("teklifForm");
+    const pdfInput = document.getElementById("pdfDosya");
+    const pdfBilgi = document.getElementById("pdfBilgi");
+
+    pdfInput.addEventListener("change", () => {
+      const file = pdfInput.files && pdfInput.files[0];
+      if (file) {
+        pdfBilgi.textContent = `Seçilen dosya: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB) — WhatsApp açıldıktan sonra eki buradan ekleyebilirsiniz.`;
+      } else {
+        pdfBilgi.textContent = "Dosya seçerseniz adı WhatsApp mesajına eklenir; PDF'i açılan WhatsApp sohbetinden ayrıca gönderebilirsiniz.";
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const firma = document.getElementById("firma").value.trim();
+      const telefon = document.getElementById("telefon").value.trim();
+      const konum = document.getElementById("konum").value.trim();
+      const kapsam = document.getElementById("kapsam").value;
+      const tarih = document.getElementById("tarih").value || "Belirtilmedi";
+      const butce = document.getElementById("butce").value.trim() || "Belirtilmedi";
+      const notlar = document.getElementById("notlar").value.trim() || "Yok";
+      const file = pdfInput.files && pdfInput.files[0];
+      const pdfSatiri = file ? `${file.name} (WhatsApp'tan eklenecek)` : "Eklenmedi";
+
+      const mesaj = [
+        "*BEYAZTAŞ MEKANİK - TEKLİF TALEBİ*",
+        `• *Firma / Yetkili:* ${firma}`,
+        `• *Telefon:* ${telefon}`,
+        `• *İl / İlçe:* ${konum}`,
+        `• *İş Kapsamı:* ${kapsam}`,
+        `• *Başlangıç Tarihi:* ${tarih}`,
+        `• *Bütçe / Hacim:* ${butce}`,
+        `• *Proje / Metraj PDF:* ${pdfSatiri}`,
+        `• *Notlar:* ${notlar}`
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(mesaj)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
