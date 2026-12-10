@@ -3,243 +3,926 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beyaztaş Mekanik | Teklif &amp; Keşif Ön Başvuru</title>
+  <title>Beyaztaş Mekanik | Endüstriyel &amp; Taahhüt Çözümleri</title>
   <style>
     :root {
-      --bg-deep: #0b241c;
-      --card: #102c22;
-      --card-border: rgba(232, 221, 200, 0.22);
-      --cream: #e8ddc8;
-      --cream-soft: rgba(232, 221, 200, 0.72);
-      --input-bg: #081b15;
-      --accent: #d9b982;
-      --accent-hover: #e5c896;
-      --btn-text: #0b241c;
+      --bg-primary: #082F24;
+      --bg-secondary: #0B3028;
+      --surface: #0E3A2F;
+      --surface-elevated: #124538;
+      --surface-input: #061F18;
+      --cream: #E8DDC8;
+      --cream-muted: rgba(232, 221, 200, 0.74);
+      --cream-faint: rgba(232, 221, 200, 0.14);
+      --brass: #D9B982;
+      --brass-bright: #E9CE9D;
+      --brass-glow: rgba(217, 185, 130, 0.22);
+      --ink-on-brass: #082F24;
+      --success: #7ED4AD;
     }
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
-      padding: 24px 14px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
       color: var(--cream);
-      background-color: var(--bg-deep);
+      background-color: var(--bg-primary);
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(217, 185, 130, 0.14), transparent 55%),
-        linear-gradient(to right, rgba(232, 221, 200, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(232, 221, 200, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(217, 185, 130, 0.16), transparent 70%),
+        radial-gradient(circle at 85% 35%, rgba(18, 69, 56, 0.55), transparent 50%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 55%, var(--bg-primary) 100%);
+      overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    .container {
+    .scroll-track {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      max-width: 540px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 24px 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      height: 3px;
+      background: rgba(232, 221, 200, 0.08);
+      z-index: 50;
     }
 
-    .brand-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .scroll-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+      box-shadow: 0 0 10px rgba(217, 185, 130, 0.65);
+      transition: width 0.12s linear;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .hero {
       text-align: center;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--card-border);
-      margin-bottom: 20px;
+      padding: 18px 12px 34px;
+      border-bottom: 1px solid var(--cream-faint);
+      margin-bottom: 30px;
     }
 
-    .badge {
-      display: inline-block;
+    .logo-frame {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-halo {
+      position: absolute;
+      inset: -6px;
+      border-radius: 26px;
+      background: radial-gradient(circle, rgba(217, 185, 130, 0.24) 0%, transparent 72%);
+      animation: pulseHalo 3.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.96); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .bm-svg {
+      width: 96px;
+      height: 96px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .draw-stroke {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawLine 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .draw-delay {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: drawLine 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(217, 185, 130, 0.12);
-      border: 1px solid rgba(217, 185, 130, 0.35);
-      padding: 5px 10px;
+      color: var(--brass);
+      padding: 6px 14px;
       border-radius: 999px;
+      border: 1px solid rgba(217, 185, 130, 0.32);
+      background: rgba(217, 185, 130, 0.08);
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.7s ease 0.2s forwards;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 5.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--cream);
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.75s ease 0.35s forwards;
+    }
+
+    .hero p {
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 14.5px;
+      color: var(--cream-muted);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.75s ease 0.5s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      margin-bottom: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-step {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .section-title {
+      font-size: clamp(19px, 3.8vw, 23px);
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--cream-muted);
+      margin-top: 4px;
+    }
+
+    .need-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .need-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .need-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--cream-faint);
+      background: linear-gradient(160deg, var(--surface) 0%, var(--bg-secondary) 100%);
+      color: var(--cream);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .need-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(217, 185, 130, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+    }
+
+    .need-card.active {
+      border-color: var(--brass);
+      background: linear-gradient(160deg, var(--surface-elevated) 0%, #0D382C 100%);
+      box-shadow: 0 0 0 1px rgba(217, 185, 130, 0.35), 0 14px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .need-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 8px;
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 21px;
+    .need-tag {
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--cream);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--brass);
     }
 
-    .subtitle {
-      margin: 0;
+    .need-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(232, 221, 200, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      transition: all 0.2s ease;
+    }
+
+    .need-card.active .need-check {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: var(--ink-on-brass);
+      font-weight: 800;
+    }
+
+    .need-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .need-desc {
+      font-size: 12.5px;
+      color: var(--cream-muted);
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 24px 0 34px;
+    }
+
+    @media (max-width: 580px) {
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trust-item {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(232, 221, 200, 0.03);
+      border: 1px solid var(--cream-faint);
+    }
+
+    .trust-item strong {
+      display: block;
       font-size: 13px;
-      line-height: 1.45;
-      color: var(--cream-soft);
+      color: var(--brass);
+      margin-bottom: 2px;
+    }
+
+    .trust-item span {
+      font-size: 12px;
+      color: var(--cream-muted);
+    }
+
+    .form-panel {
+      background: linear-gradient(180deg, var(--surface) 0%, #092920 100%);
+      border: 1px solid rgba(232, 221, 200, 0.2);
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.42);
+      margin-bottom: 36px;
+    }
+
+    .selected-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      min-height: 28px;
+    }
+
+    .selected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(217, 185, 130, 0.14);
+      border: 1px solid rgba(217, 185, 130, 0.4);
+      color: var(--brass-bright);
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .field {
       margin-bottom: 14px;
     }
 
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 6px;
       color: var(--cream);
+      margin-bottom: 6px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px 13px;
+      padding: 12px 14px;
       border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: var(--input-bg);
+      border: 1px solid rgba(232, 221, 200, 0.2);
+      background: var(--surface-input);
       color: var(--cream);
       font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(232, 221, 200, 0.38);
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--accent);
+      border-color: var(--brass);
+      box-shadow: 0 0 0 3px var(--brass-glow);
     }
 
-    .file-note {
+    .hint {
       display: block;
       margin-top: 5px;
-      font-size: 12px;
-      color: var(--cream-soft);
+      font-size: 11.5px;
+      color: var(--cream-muted);
     }
 
-    button[type="submit"] {
+    .submit-btn {
       width: 100%;
-      margin-top: 8px;
-      padding: 14px 16px;
+      margin-top: 6px;
+      padding: 15px 18px;
       border: none;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--btn-text);
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brass-bright) 0%, var(--brass) 100%);
+      color: var(--ink-on-brass);
       font-size: 15px;
       font-weight: 700;
+      letter-spacing: 0.2px;
       cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 24px rgba(217, 185, 130, 0.24);
     }
 
-    button[type="submit"]:hover {
-      background: var(--accent-hover);
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .confirmation-box {
+      display: none;
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 16px;
+      background: rgba(126, 212, 173, 0.06);
+      border: 1px solid rgba(126, 212, 173, 0.32);
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    .confirmation-box.visible {
+      display: block;
+    }
+
+    .confirm-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--success);
+      border: 1px solid rgba(126, 212, 173, 0.4);
+      margin-bottom: 12px;
+    }
+
+    .confirmation-box h3 {
+      font-size: 21px;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .confirmation-box p {
+      font-size: 13.5px;
+      color: var(--cream-muted);
+      max-width: 460px;
+      margin: 0 auto 18px;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--cream-faint);
+      background: transparent;
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--brass);
+      background: rgba(217, 185, 130, 0.08);
+    }
+
+    .showcase-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .showcase-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(14, 58, 47, 0.65);
+      border: 1px solid var(--cream-faint);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.25s ease;
+    }
+
+    .showcase-row.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .showcase-row:hover {
+      border-color: rgba(217, 185, 130, 0.4);
+    }
+
+    .showcase-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .showcase-meta {
+      font-size: 12px;
+      color: var(--cream-muted);
+      margin-top: 2px;
+    }
+
+    .showcase-tag {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brass);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(217, 185, 130, 0.09);
+      border: 1px solid rgba(217, 185, 130, 0.22);
+    }
+
+    .gallery-placeholder {
+      margin-top: 12px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px dashed rgba(232, 221, 200, 0.22);
+      background: rgba(6, 31, 24, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-placeholder p {
+      font-size: 12.5px;
+      color: var(--cream-muted);
+      max-width: 440px;
+    }
+
+    .gallery-placeholder strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--cream);
+      margin-bottom: 3px;
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid var(--cream-faint);
+      font-size: 12px;
+      color: var(--cream-muted);
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="brand-header">
-      <span class="badge">Beyaztaş Mekanik</span>
-      <h1>Teklif &amp; Keşif Ön Başvuru</h1>
-      <p class="subtitle">Hastane, AVM ve endüstriyel mekanik taahhüt projeleriniz için hızlı taşeron değerlendirmesi.</p>
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-fill" id="scrollFill"></div>
+  </div>
+
+  <div class="wrapper">
+    <header class="hero">
+      <div class="logo-frame" aria-hidden="true">
+        <div class="logo-halo"></div>
+        <svg class="bm-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="88" height="88" rx="22" fill="#061E17" stroke="#D9B982" stroke-width="1.6" class="draw-stroke" />
+          <rect x="13" y="13" width="74" height="74" rx="17" stroke="rgba(232, 221, 200, 0.22)" stroke-width="1" />
+          <path d="M24 66V34H36.5C41.8 34 45 36.7 45 41.2C45 44.5 43 46.9 39.8 47.8C43.6 48.6 46 51.3 46 55.2C46 60.8 41.8 66 35.8 66H24ZM30.5 45.5H35.8C38.1 45.5 39.4 44.2 39.4 42C39.4 39.9 38.1 38.8 35.5 38.8H30.5V45.5ZM30.5 60.8H36C38.8 60.8 40.3 59.3 40.3 56.6C40.3 53.9 38.7 52.3 35.6 52.3H30.5V60.8Z" fill="#E8DDC8" class="draw-delay" />
+          <path d="M51 66V34H58.2L65 52.2L71.8 34H79V66H73.2V45.2L66.9 61.5H63.1L56.8 45.2V66H51Z" fill="#D9B982" class="draw-delay" />
+          <line x1="24" y1="73" x2="76" y2="73" stroke="#D9B982" stroke-width="1.4" stroke-linecap="round" class="draw-delay" />
+        </svg>
+      </div>
+
+      <div class="eyebrow">Beyaztaş Mekanik Taahhüt</div>
+      <h1>Endüstriyel İmalat, Borulama ve Mekanik Taahhüt</h1>
+      <p>Genel müteahhitler ve tesis yetkilileri için yüksek standartlı saha imalatı, montaj ve hızlı teklif akışı.</p>
     </header>
 
-    <form id="teklifForm">
-      <div class="field">
-        <label for="firma">Firma / Yetkili Kişi *</label>
-        <input id="firma" name="firma" type="text" required placeholder="Örn: Yılmaz İnşaat - Ahmet Yılmaz" />
+    <section class="section" id="ihtiyac">
+      <div class="section-head">
+        <div>
+          <div class="section-step">Adım 01</div>
+          <h2 class="section-title">Neye ihtiyacınız var?</h2>
+          <p class="section-sub">İlgili iş kalemini seçin; aşağıdaki teklif formuna otomatik işlensin.</p>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="telefon">Telefon Numarası *</label>
-        <input id="telefon" name="telefon" type="tel" required placeholder="05xx xxx xx xx" />
+      <div class="need-grid" id="needGrid">
+        <button type="button" class="need-card active" data-value="Endüstriyel Doğalgaz & Basınç Hatları">
+          <div class="need-top">
+            <span class="need-tag">Basınç &amp; Tesisat</span>
+            <span class="need-check">✓</span>
+          </div>
+          <div class="need-name">Endüstriyel Doğalgaz</div>
+          <div class="need-desc">Basınç düşürme, dağıtım ve brülör hatları</div>
+        </button>
+
+        <button type="button" class="need-card" data-value="Yangın Sprinkler Hattı">
+          <div class="need-top">
+            <span class="need-tag">Yangın Güvenliği</span>
+            <span class="need-check">✓</span>
+          </div>
+          <div class="need-name">Yangın Sprinkler Sistemleri</div>
+          <div class="need-desc">Büyük ölçekli ticari ve saha yangın hatları</div>
+        </button>
+
+        <button type="button" class="need-card" data-value="Kazan Dairesi & Mekanik Tesisat">
+          <div class="need-top">
+            <span class="need-tag">Mekanik Taahhüt</span>
+            <span class="need-check">✓</span>
+          </div>
+          <div class="need-name">Kazan Dairesi &amp; Tesisat</div>
+          <div class="need-desc">Merkezi kazan dairesi ve kapsamlı borulama</div>
+        </button>
+
+        <button type="button" class="need-card" data-value="Güneş Enerjisi (GES) İskelet & Montaj">
+          <div class="need-top">
+            <span class="need-tag">Taşıyıcı &amp; Montaj</span>
+            <span class="need-check">✓</span>
+          </div>
+          <div class="need-name">GES İskelet &amp; Montaj</div>
+          <div class="need-desc">Güneş enerjisi taşıyıcı konstrüksiyon ve kurulum</div>
+        </button>
+
+        <button type="button" class="need-card" data-value="Çelik Çatı & Cephe İskeleti">
+          <div class="need-top">
+            <span class="need-tag">Çelik Konstrüksiyon</span>
+            <span class="need-check">✓</span>
+          </div>
+          <div class="need-name">Çelik Çatı &amp; Cephe İskeleti</div>
+          <div class="need-desc">Taşıyıcı çelik iskelet imalat ve montajı</div>
+        </button>
+
+        <button type="button" class="need-card" data-value="Elektrot & Argon Kaynaklı Özel İmalat">
+          <div class="need-top">
+            <span class="need-tag">Özel Kaynak</span>
+            <span class="need-check">✓</span>
+          </div>
+          <div class="need-name">Elektrot &amp; Argon Kaynağı</div>
+          <div class="need-desc">Özel borulama ve hassas kaynak imalatları</div>
+        </button>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="trust-item">
+        <strong>Saha Disiplini</strong>
+        <span>İş programına uyumlu planlı uygulama</span>
+      </div>
+      <div class="trust-item">
+        <strong>Geniş Kapsam</strong>
+        <span>Borulama, kazan dairesi, GES ve çelik iskelet</span>
+      </div>
+      <div class="trust-item">
+        <strong>Doğrudan Muhatap</strong>
+        <span>Hızlı teknik inceleme ve net dönüş</span>
+      </div>
+    </div>
+
+    <section class="section" id="teklif-formu">
+      <div class="section-head">
+        <div>
+          <div class="section-step">Adım 02</div>
+          <h2 class="section-title">Teklif ve Keşif Talebi</h2>
+          <p class="section-sub">Bilgileri bırakın, talebiniz doğrudan sistemimize düşsün.</p>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="konum">İl / İlçe *</label>
-        <input id="konum" name="konum" type="text" required placeholder="Örn: Elazığ / Merkez" />
+      <div class="form-panel">
+        <div class="selected-pill-row" id="selectedPills"></div>
+
+        <form id="offerForm" novalidate>
+          <input type="hidden" name="access_key" value="c75fd07d-0b05-44b9-90d3-e249245b7b55" />
+          <input type="hidden" name="subject" value="Beyaztaş Mekanik — Yeni Teklif / Keşif Talebi" />
+          <input type="hidden" name="from_name" value="Beyaztaş Mekanik Web Formu" />
+          <input type="hidden" id="secilenKapsamInput" name="Secilen_Is_Kapsamlari" value="Endüstriyel Doğalgaz & Basınç Hatları" />
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="firma">Firma / Yetkili Kişi *</label>
+              <input id="firma" name="Firma_Yetkili" type="text" required placeholder="Örn: Yılmaz İnşaat — Ahmet Bey" />
+            </div>
+
+            <div class="field">
+              <label for="telefon">Telefon Numarası *</label>
+              <input id="telefon" name="Telefon" type="tel" required placeholder="05xx xxx xx xx" />
+            </div>
+
+            <div class="field">
+              <label for="konum">İl / İlçe *</label>
+              <input id="konum" name="Il_Ilce" type="text" required placeholder="Örn: Elazığ / Merkez" />
+            </div>
+
+            <div class="field">
+              <label for="projeTipi">Proje / Tesis Türü</label>
+              <select id="projeTipi" name="Proje_Turu">
+                <option value="Endüstriyel Tesis / Fabrika">Endüstriyel Tesis / Fabrika</option>
+                <option value="TOKİ / Toplu Konut">TOKİ / Toplu Konut</option>
+                <option value="Ticari Yapı / Hal / AVM">Ticari Yapı / Hal / AVM</option>
+                <option value="Diğer Taahhüt Projesi">Diğer Taahhüt Projesi</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="tarih">Tahmini Başlangıç Tarihi</label>
+              <input id="tarih" name="Baslangic_Tarihi" type="date" />
+            </div>
+
+            <div class="field">
+              <label for="metraj">Metraj / Bütçe / Hacim</label>
+              <input id="metraj" name="Metraj_Butce" type="text" placeholder="Örn: 8.500 m² veya iş hacmi" />
+            </div>
+
+            <div class="field full">
+              <label for="notlar">Kısa Proje Notu</label>
+              <textarea id="notlar" name="Proje_Notlari" rows="3" placeholder="Keşif, metraj veya saha ile ilgili paylaşmak istediğiniz kısa not..."></textarea>
+              <span class="hint">Metraj veya proje dosyanız varsa onay ekranından doğrudan paylaşabilirsiniz.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">Talebi Gönder</button>
+        </form>
+
+        <div class="confirmation-box" id="confirmationBox" aria-live="polite">
+          <div class="confirm-badge">Talep Alındı</div>
+          <h3>Başvurunuz İletildi</h3>
+          <p>Teklif ve keşif talebiniz kayıt altına alındı. Ekibimiz bilgileri inceleyip en kısa sürede sizinle iletişime geçecektir.</p>
+          <div class="confirm-actions">
+            <a class="btn-ghost" href="https://wa.me/905346725114" target="_blank" rel="noopener noreferrer">İsteğe Bağlı: WhatsApp Hattı</a>
+            <button type="button" class="btn-ghost" id="newRequestBtn">Yeni Talep Oluştur</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projeler">
+      <div class="section-head">
+        <div>
+          <div class="section-step">Seçili İşler</div>
+          <h2 class="section-title">Tamamlanan Projeler</h2>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="kapsam">İş Kapsamı *</label>
-        <select id="kapsam" name="kapsam" required>
-          <option value="">Seçiniz...</option>
-          <option value="Yangın Sprinkler Hattı">Yangın Sprinkler Hattı</option>
-          <option value="Endüstriyel Doğalgaz">Endüstriyel Doğalgaz</option>
-          <option value="Kazan Dairesi / Isıtma-Soğutma">Kazan Dairesi / Isıtma-Soğutma</option>
-          <option value="Komple Mekanik Tesisat">Komple Mekanik Tesisat</option>
-        </select>
+      <div class="showcase-list">
+        <div class="showcase-row reveal-item">
+          <div>
+            <div class="showcase-title">Hekimhan Madencilik Projesi</div>
+            <div class="showcase-meta">Malatya</div>
+          </div>
+          <span class="showcase-tag">Endüstriyel Hat</span>
+        </div>
+
+        <div class="showcase-row reveal-item">
+          <div>
+            <div class="showcase-title">Kaş Kınık Toptancı Hali Projesi</div>
+            <div class="showcase-meta">Antalya</div>
+          </div>
+          <span class="showcase-tag">Yangın Sprinkler</span>
+        </div>
+
+        <div class="showcase-row reveal-item">
+          <div>
+            <div class="showcase-title">TOKİ Toplu Konut Uygulamaları</div>
+            <div class="showcase-meta">Kazan Dairesi &amp; GES İskelet / Montaj</div>
+          </div>
+          <span class="showcase-tag">Mekanik &amp; GES</span>
+        </div>
+
+        <div class="showcase-row reveal-item">
+          <div>
+            <div class="showcase-title">Özel Borulama, Çelik İskelet &amp; Kaynak İşleri</div>
+            <div class="showcase-meta">Elektrot &amp; Argon Kaynaklı Saha Uygulamaları</div>
+          </div>
+          <span class="showcase-tag">İmalat &amp; Montaj</span>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="tarih">Tahmini Başlangıç Tarihi</label>
-        <input id="tarih" name="tarih" type="date" />
+      <div class="gallery-placeholder reveal-item">
+        <div>
+          <strong>Saha Görselleri &amp; İmalat Vitrini</strong>
+          <p>Seçili saha fotoğrafları eklendikçe bu alanda doğrudan sergilenecektir.</p>
+        </div>
+        <a class="btn-ghost" href="#ihtiyac">İhtiyaç Seçimine Dön</a>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="butce">Bütçe / Metraj Hacmi</label>
-        <input id="butce" name="butce" type="text" placeholder="Örn: 12.000 m² veya tahmini bütçe" />
-      </div>
-
-      <div class="field">
-        <label for="pdfDosya">Proje / Metraj PDF Dosyası</label>
-        <input id="pdfDosya" name="pdfDosya" type="file" accept=".pdf,application/pdf" />
-        <span class="file-note" id="pdfBilgi">Dosya seçerseniz adı WhatsApp mesajına eklenir; PDF'i açılan WhatsApp sohbetinden ayrıca gönderebilirsiniz.</span>
-      </div>
-
-      <div class="field">
-        <label for="notlar">Proje Notları</label>
-        <textarea id="notlar" name="notlar" rows="3" placeholder="Şartname, saha durumu veya keşif detayları..."></textarea>
-      </div>
-
-      <button type="submit">WhatsApp Üzerinden Teklif İste</button>
-    </form>
-  </main>
+    <footer>
+      Beyaztaş Mekanik — Endüstriyel &amp; Mekanik Taahhüt
+    </footer>
+  </div>
 
   <script>
-    const WHATSAPP_NO = "905346725114";
-    const form = document.getElementById("teklifForm");
-    const pdfInput = document.getElementById("pdfDosya");
-    const pdfBilgi = document.getElementById("pdfBilgi");
+    const scrollFill = document.getElementById("scrollFill");
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      scrollFill.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    }, { passive: true });
 
-    pdfInput.addEventListener("change", () => {
-      const file = pdfInput.files && pdfInput.files[0];
-      if (file) {
-        pdfBilgi.textContent = `Seçilen dosya: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB) — WhatsApp açıldıktan sonra eki buradan ekleyebilirsiniz.`;
-      } else {
-        pdfBilgi.textContent = "Dosya seçerseniz adı WhatsApp mesajına eklenir; PDF'i açılan WhatsApp sohbetinden ayrıca gönderebilirsiniz.";
+    const revealItems = document.querySelectorAll(".reveal-item");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach((el) => observer.observe(el));
+
+    const cards = Array.from(document.querySelectorAll(".need-card"));
+    const selectedPills = document.getElementById("selectedPills");
+    const secilenKapsamInput = document.getElementById("secilenKapsamInput");
+
+    function syncSelectedNeeds() {
+      const activeValues = cards
+        .filter((c) => c.classList.contains("active"))
+        .map((c) => c.dataset.value);
+
+      if (activeValues.length === 0) {
+        cards[0].classList.add("active");
+        activeValues.push(cards[0].dataset.value);
       }
+
+      secilenKapsamInput.value = activeValues.join(", ");
+      selectedPills.innerHTML = "";
+      activeValues.forEach((val) => {
+        const pill = document.createElement("span");
+        pill.className = "selected-pill";
+        pill.textContent = val;
+        selectedPills.appendChild(pill);
+      });
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("active");
+        syncSelectedNeeds();
+      });
     });
 
-    form.addEventListener("submit", (e) => {
+    syncSelectedNeeds();
+
+    const form = document.getElementById("offerForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const confirmationBox = document.getElementById("confirmationBox");
+    const newRequestBtn = document.getElementById("newRequestBtn");
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const firma = document.getElementById("firma").value.trim();
       const telefon = document.getElementById("telefon").value.trim();
       const konum = document.getElementById("konum").value.trim();
-      const kapsam = document.getElementById("kapsam").value;
-      const tarih = document.getElementById("tarih").value || "Belirtilmedi";
-      const butce = document.getElementById("butce").value.trim() || "Belirtilmedi";
-      const notlar = document.getElementById("notlar").value.trim() || "Yok";
-      const file = pdfInput.files && pdfInput.files[0];
-      const pdfSatiri = file ? `${file.name} (WhatsApp'tan eklenecek)` : "Eklenmedi";
 
-      const mesaj = [
-        "*BEYAZTAŞ MEKANİK - TEKLİF TALEBİ*",
-        `• *Firma / Yetkili:* ${firma}`,
-        `• *Telefon:* ${telefon}`,
-        `• *İl / İlçe:* ${konum}`,
-        `• *İş Kapsamı:* ${kapsam}`,
-        `• *Başlangıç Tarihi:* ${tarih}`,
-        `• *Bütçe / Hacim:* ${butce}`,
-        `• *Proje / Metraj PDF:* ${pdfSatiri}`,
-        `• *Notlar:* ${notlar}`
-      ].join("\n");
+      if (!firma || !telefon || !konum) {
+        alert("Lütfen Firma / Yetkili Kişi, Telefon Numarası ve İl / İlçe alanlarını doldurun.");
+        return;
+      }
 
-      const url = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(mesaj)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor...";
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const data = await response.json();
+
+        if (data.success) {
+          form.style.display = "none";
+          selectedPills.style.display = "none";
+          confirmationBox.classList.add("visible");
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Talebi Gönder";
+          alert("Gönderim sırasında bir sorun oluştu. Lütfen tekrar deneyin.");
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Talebi Gönder";
+        alert("Bağlantı sağlanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+      }
+    });
+
+    newRequestBtn.addEventListener("click", () => {
+      confirmationBox.classList.remove("visible");
+      form.reset();
+      form.style.display = "block";
+      selectedPills.style.display = "flex";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Talebi Gönder";
+      syncSelectedNeeds();
     });
   </script>
 </body>
